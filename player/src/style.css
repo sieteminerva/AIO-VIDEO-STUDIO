@@ -1,0 +1,206 @@
+:root {
+  color: var(--app-text-color, #17191d);
+  background: var(--app-page-background, #dfe3e0);
+  font-family: var(--app-font-family, "Segoe UI", sans-serif);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  min-width: 320px;
+  min-height: 0;
+  margin: 0;
+}
+
+body {
+  background: var(--app-page-background);
+  color: var(--app-text-color);
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+main.player-page {
+  display: grid;
+  grid-template-rows: 64px minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  & > .studio-topbar {
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 18px;
+  }
+
+  & > .studio-workspace {
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
+
+    & > .editor-panel {
+      min-width: 0;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      & form.aio-editor-form {
+        & select::part(selectedcontent) {
+          color: red !important;
+          text-overflow: ellipsis;
+          width: 100%;
+          white-space: nowrap;
+          overflow: hidden;
+          display: block;
+        }
+        & .title {
+          margin: 0 0 12px;
+          font-size: 16px;
+          line-height: 1.25;
+        }
+
+        & .submit {
+          align-self: center;
+        }
+      }
+    }
+
+    & > .player-column {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      padding: 0;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+
+      & > .stage {
+        grid-row: 2;
+        position: relative;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+
+        & > canvas {
+          max-width: 100%;
+          max-height: 100%;
+        }
+      }
+
+      & > .transport-row {
+        grid-row: 3;
+        font-size: 13px;
+        line-height: 1.25;
+
+        & .transport-timeline {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          align-items: center;
+          gap: 8px;
+          margin: 0;
+
+          & > label {
+            margin: 0;
+          }
+        }
+
+        & .field > label {
+          font-size: 11px;
+          line-height: 1.2;
+        }
+      }
+
+      & > .control-strip {
+        grid-row: 1;
+
+        & .export-button {
+          padding-inline: 10px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 680px) {
+    grid-template-rows: 56px minmax(0, 1fr);
+
+    & > .studio-topbar {
+      padding: 6px 10px;
+
+      & .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      & .brand-copy h1 {
+        font-size: 17px;
+      }
+    }
+
+    & > .studio-workspace {
+      height: 100%;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      padding: 8px;
+
+      & > .player-column {
+        height: 100%;
+        padding: 0;
+      }
+    }
+  }
+
+  @media (max-width: 1000px) {
+    & > .studio-workspace > .player-column > .control-strip {
+      & #player-control-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      &.control-form #player-control-form > .field {
+        grid-area: auto !important;
+      }
+    }
+  }
+
+  @media (max-height: 560px) and (min-width: 681px) {
+    grid-template-rows: 54px minmax(0, 1fr);
+
+    & > .studio-topbar {
+      padding-block: 4px;
+    }
+
+    & > .studio-workspace {
+      padding-block: 8px;
+    }
+  }
+}
+
+.form:not(i.form),
+form.form:not(i.form) {
+  & button.submit {
+    margin-top: 1em;
+    align-self: center;
+  }
+}
